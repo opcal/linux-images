@@ -19,17 +19,13 @@ variable "GOSU_VERSION" {
 }
 
 variable "LATEST_VERSION" {
-    default = "3.24"
+    default = "3.25"
 }
 
 target "alpine" {
     name = "alpine-${replace(item.version, ".", "_")}"
     matrix = {
       item = [
-        {
-            base = "alpine:3.21"
-            version = "3.21"
-        },
         {
             base = "alpine:3.22"
             version = "3.22"
@@ -41,6 +37,10 @@ target "alpine" {
         {
             base = "alpine:3.24"
             version = "3.24"
+        },
+        {
+            base = "alpine:3.25"
+            version = "3.25"
         }
       ]
     }
